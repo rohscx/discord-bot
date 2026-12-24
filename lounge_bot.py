@@ -216,6 +216,9 @@ def get_member_game(member):
                 return act.name
             if isinstance(act, discord.Streaming) and act.game:
                 return act.game
+            # Rich-presence games use Activity rather than the simpler Game.
+            if isinstance(act, discord.Activity) and act.type == discord.ActivityType.playing:
+                return act.name
     return None
 
 
